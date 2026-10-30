@@ -1,1 +1,40 @@
-Welcome to the latticedb wiki!
+> **Generated from docs/ in the main repository, edit there.** Source: [`docs/wiki/home.md`](https://github.com/moncifem/latticedb/blob/main/docs/wiki/home.md). Changes made here are overwritten.
+
+# Lattice
+
+Lattice is an open-source database for software teams, written in Rust. It keeps one shared, permissioned
+history of a team's work items, docs, specs, designs and deployments. People and AI agents work inside the
+same permissions, and every change stays on the record. The core makes no model calls.
+
+**Status: pre-alpha. Use test data only.** No phase gate is signed, and nothing here is production ready.
+
+- The alpha pre-release `v0.1.0-alpha.1` is not published yet. When it is, it is a pre-release for test
+  data only, with no phase-gate claim. Its data directories and the change-feed and sync encodings are not
+  stable. See the [alpha guide](https://github.com/moncifem/latticedb/blob/main/docs/alpha.md).
+- Phase 0 is done. Phase 1 is built and its gate is open. Phase 2 work proceeds under a documented waiver
+  that forbids release tags and exit-criteria claims until the Phase 1 gate is signed
+  ([gate review](https://github.com/moncifem/latticedb/blob/main/docs/gates/phase-1-review.md)). Phase 3 has started, and its gate is open. See the
+  [roadmap](Roadmap) and the [gate pages](https://github.com/moncifem/latticedb/tree/main/docs/gates).
+
+## What works today
+
+- A checksummed write-ahead log with crash recovery, group commit and a scrubber.
+- A PostgreSQL-compatible server, `latticed`, speaking wire protocol v3. It runs in development trust mode
+  on loopback, or with SCRAM-SHA-256 over TLS and per-table grants.
+- Single-table SQL: `SELECT`, `INSERT`, `UPDATE`, `DELETE`, `CREATE TABLE`, `DROP TABLE` and transaction
+  control. Joins, aggregates, `GROUP BY`, `DISTINCT` and subqueries are refused with SQLSTATE `0A000`.
+- Tables and their column definitions are recovered after a restart.
+- Library pieces that are not yet a product feature: the schema language (LSL) tools, CRDT modules and sync
+  codecs. The experimental WebSocket gateway and the MCP tool backend exist, but no MCP transport serves the
+  tools. See [Agents and live collaboration](Agents-and-live-collaboration).
+
+## Read next
+
+- [Getting started](Getting-started): build, run, connect.
+- [Architecture overview](Architecture-overview): the crate layers and what each one does.
+- [SQL subset](SQL-subset): what the SQL accepts and refuses today.
+- [Agents and live collaboration](Agents-and-live-collaboration): what an agent client can use today.
+- [Security model](Security-model) and [Verification](Verification).
+- [How to contribute](How-to-contribute) and the [glossary](Glossary).
+
+Source and issues: [github.com/moncifem/latticedb](https://github.com/moncifem/latticedb).
